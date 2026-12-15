@@ -51,6 +51,29 @@ async function handleContactPost(request, env, url) {
     return Response.redirect(new URL("/contact.html?error=missing", url), 303);
   }
 
+  // Cloudflare Turnstile — checks the visitor passed the human check on the
+  // form. Only enforced once TURNSTILE_SECRET_KEY is set on the Worker, so the
+  // form keeps working in the meantime.
+  if (env.TURNSTILE_SECRET_KEY) {
+    try {
+      const check = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body: new URLSearchParams({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: (data["cf-turnstile-response"] || "").toString(),
+          remoteip: request.headers.get("CF-Connecting-IP") || "",
+        }),
+      });
+      const result = await check.json();
+      if (!result.success) {
+        return Response.redirect(new URL("/contact.html?error=captcha", url), 303);
+      }
+    } catch (err) {
+      console.error("Turnstile check failed:", err);
+      return Response.redirect(new URL("/contact.html?error=send", url), 303);
+    }
+  }
+
   if (!env.RESEND_API_KEY) {
     console.error("RESEND_API_KEY is not configured for this project.");
     return Response.redirect(new URL("/contact.html?error=config", url), 303);

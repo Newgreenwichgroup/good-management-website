@@ -49,6 +49,7 @@
   "knowsAbout": ["Block management", "Property management", "Service charges", "Leasehold", "Building safety"]
 }
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -98,6 +99,7 @@
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="7" required></textarea>
       </div>
+	  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGxNzBLTtqcsbtGG"></div>
       <div class="field-actions">
         <button class="btn" type="submit">Send</button>
         <span class="field-note">We read everything that arrives and reply to all of it.</span>
@@ -112,7 +114,8 @@
           missing: "Please fill in your email, a subject and a message before sending.",
           send: "Something went wrong sending that — please try again, or email us directly below.",
           config: "The contact form isn't fully set up yet — please email us directly below.",
-          invalid: "Something went wrong reading that submission — please try again."
+          invalid: "Something went wrong reading that submission — please try again.",
+		  captcha: "We couldn't confirm you're not a robot — please try again."
         };
         var notice = document.getElementById("form-notice");
         notice.textContent = messages[error] || messages.send;
