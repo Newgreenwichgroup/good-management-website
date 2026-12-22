@@ -163,6 +163,12 @@ def build(path):
     if url not in sm:
         sm = sm.replace("</urlset>", f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{date}</lastmod>\n  </url>\n</urlset>")
         wr("sitemap.xml", sm)
+    lp = os.path.join(ROOT, "llms.txt")
+    if os.path.exists(lp):
+        lt = rd("llms.txt")
+        line = f"- [{title}]({url}): {summary[0].lower() + summary[1:] if summary else ''}".rstrip(". ") + "\n"
+        if url + ")" not in lt and "## Articles\n\n" in lt:
+            wr("llms.txt", lt.replace("## Articles\n\n", "## Articles\n\n" + line, 1))
     os.makedirs(os.path.join(ROOT, "posts", "published"), exist_ok=True)
     shutil.move(path, os.path.join(ROOT, "posts", "published", os.path.basename(path)))
     return slug
