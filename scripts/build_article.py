@@ -39,7 +39,7 @@ def strip_links(s): return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
 
 def slugify(t):
     s = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
-    words = [w for w in s.split("-") if w not in ("a","an","the","and","of","to","for","in","on","our","your","is","can","what","why","how","do","does","under","new")]
+    words = [w for w in s.split("-") if w not in ("a","an","the","and","of","to","for","in","on","our","your","is","can","what","why","how","do","does","under","new","you","it","when","we","i","should","does","work","step","by")]
     return "article-" + "-".join(words[:6])
 
 def parse(raw):
